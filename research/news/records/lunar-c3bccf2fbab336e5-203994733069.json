@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "id": "lunar-c3bccf2fbab336e5",
+  "revision": "203994733069",
+  "content_sha256": "203994733069d3b3997992483c23e491cff1e4ecbd628cbf0199a5276b770c14",
+  "title": "NASA Opens 2027 Human Lander Challenge for Lunar Communications",
+  "published_at": "2026-09-29T21:27:56+00:00",
+  "retrieved_at": "2026-09-30T10:32:16.868918+00:00",
+  "event_date": null,
+  "supersedes": [],
+  "source": {
+    "name": "NASA Artemis",
+    "url": "https://www.nasa.gov/directorates/esdmd/artemis-campaign-development-division/human-landing-system-program/nasa-opens-2027-human-lander-challenge-for-lunar-communications/",
+    "feed_url": "https://www.nasa.gov/missions/artemis/feed/",
+    "type": "primary",
+    "evidence_scope": "feed_excerpt"
+  },
+  "summary": "NASA Opens 2027 Human Lander Challenge for Lunar Communications",
+  "reported_facts": [
+    {
+      "statement": "NASA Opens 2027 Human Lander Challenge for Lunar Communications",
+      "source_url": "https://www.nasa.gov/directorates/esdmd/artemis-campaign-development-division/human-landing-system-program/nasa-opens-2027-human-lander-challenge-for-lunar-communications/",
+      "locator": "RSS/Atom title",
+      "evidence_excerpt": "NASA’s 2027 Human Lander Challenge is seeking ideas from college and university students to help address one of the most critical needs for sustained"
+    }
+  ],
+  "topics": [
+    "communications",
+    "mission_and_delivery"
+  ],
+  "simulation_actions": [
+    {
+      "kind": "research",
+      "status": "proposed",
+      "rationale": "Relay availability and line of sight constrain blackout periods and remote operations.",
+      "next_step": "Check relay and navigation capability changes and propose an outage or coverage test.",
+      "affected_paths": [
+        "scenarios/04_communications_blackout.yaml",
+        "research/assumptions.md"
+      ],
+      "missing_inputs": [
+        "relay orbit and availability",
+        "link budget",
+        "surface coordinates",
+        "operational date"
+      ],
+      "acceptance_criteria": "A traceable coverage/outage scenario with source-backed inputs or explicitly marked unknowns.",
+      "parameters": []
+    },
+    {
+      "kind": "research",
+      "status": "proposed",
+      "rationale": "Mission and delivery changes can alter landing, commissioning, and campaign dependencies.",
+      "next_step": "Compare the source against the mission register and identify any schedule, payload, site, or readiness changes.",
+      "affected_paths": [
+        "research/missions.md",
+        "research/vehicles.md",
+        "scenarios/01_landing_and_commissioning.yaml"
+      ],
+      "missing_inputs": [
+        "affected mission ID",
+        "previous versus new value",
+        "date precision and status",
+        "confirmation from mission operator"
+      ],
+      "acceptance_criteria": "A cited before/after comparison that preserves target dates and distinguishes plans from completed events.",
+      "parameters": []
+    }
+  ],
+  "review": {
+    "status": "candidate",
+    "reviewer": null,
+    "reviewed_at": null,
+    "notes": "Keyword-routed source lead. Read the full article; do not apply to model parameters."
+  }
+}

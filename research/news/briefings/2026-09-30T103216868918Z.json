@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-30",
+  "generated_at": "2026-09-30T10:32:16.868918+00:00",
+  "window_start": "2026-09-23T10:32:16.868918+00:00",
+  "coverage": "complete",
+  "sources": [
+    {
+      "name": "NASA Moon Base",
+      "url": "https://www.nasa.gov/missions/moon-base/feed/",
+      "status": "ok",
+      "entries": 10,
+      "undated": 0,
+      "rejected": 0,
+      "filtered": 0
+    },
+    {
+      "name": "NASA Artemis",
+      "url": "https://www.nasa.gov/missions/artemis/feed/",
+      "status": "ok",
+      "entries": 10,
+      "undated": 0,
+      "rejected": 0,
+      "filtered": 0
+    },
+    {
+      "name": "NASA News",
+      "url": "https://www.nasa.gov/feed/",
+      "status": "ok",
+      "entries": 10,
+      "undated": 0,
+      "rejected": 0,
+      "filtered": 9
+    }
+  ],
+  "records": [
+    "lunar-c3bccf2fbab336e5-203994733069.json"
+  ]
+}
