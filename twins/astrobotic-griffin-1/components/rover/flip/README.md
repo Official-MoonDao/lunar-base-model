@@ -10,10 +10,19 @@ and Modelica sources; it is a component bundle, not a separately registered Twin
   differential steering and the solar-panel hinge controller.
 - `flip_metal_imager.usda`: the mounted METAL imager payload.
 
-Presentation material bindings, raised chassis rails, hatch surrounds and solar
-frame caps are authored at the vehicle level over the unchanged CAD layers. They
-are artistic rendering studies owned by `GriffinPresentationStudy::SocialFinish`,
-not engineering material properties.
+Each physical wheel carries one rolling `CADVisuals` child. The FLIP vehicle
+deactivates the catalogue wheel render groups, drive cradles, slide guides,
+aft service pack and radio pedestal. The CAD assembly defines the exterior. Keep the
+radio electronics, wheel carriers, joints and tire properties in the physical
+assembly. The panel backing, frame and cells travel together under
+`SolarMechanism/CADVisuals`.
+
+`GriffinPresentationStudy::SocialFinish` owns the artistic material values.
+Use `tools/social_surface_finish.rhai` on the open vehicle document.
+`materials_plan(doc)` creates the materials or refreshes both the WESL and
+preview inputs. `component_plan(doc, group)` binds CAD surfaces by part name.
+Apply the plan through `ApplyUsdOps` at the returned generation and save the
+vehicle document. The CAD layers and engineering properties stay unchanged.
 
 The vehicle composes the catalogue skid rover with a physical wheel drivetrain,
 suspension sliders, motor/gearbox/shaft network and panel hinge/controller. It
@@ -31,6 +40,7 @@ the release interface; its rover anchor is `(0, -0.7, 0)`.
 
 The read-only mount gate runs through `RunRhai`: evaluate
 `scenarios/tests/griffin_flip_mount.rhai` and call
-`verify(doc_id, "/Griffin1SurfaceOps")` on the open mission document. Its eight
-checks cover seating, adapter endpoints and vertical alignment, the panel hinge
-and the four wheel and drive stations.
+`verify(doc_id, "/Griffin1SurfaceOps")` on the open mission document. It checks
+deck seating, adapter alignment, the panel hinge, drivetrain attachment and
+exactly one CAD render root per wheel. Run `Verify_FLIPMotion` for motion and
+`Verify_GriffinSurfaceOperations` for landing, restrained descent and drive-off.

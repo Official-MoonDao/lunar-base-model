@@ -6,7 +6,9 @@ fn attr(path,name,kind,value) {
     #{SetAttribute:#{edit_target:"@root@",path:path,name:name,type_name:kind,value:value}}
 }
 fn datum(name) {
-    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
+    finish_value(sysml_model("twin:/requirements/griffin_presentation_study.sysml"),name)
+}
+fn finish_value(m,name) {
     let v=m.value("GriffinPresentationStudy::SocialFinish::"+name);
     if v==() {throw("Missing social appearance datum: "+name);}
     v
@@ -22,38 +24,40 @@ fn shader(ops,root,name,asset) {
     ops.push(#{SetConnection:#{edit_target:"@root@",path:p,name:"outputs:surface",type_name:"token",sources:[p+"/Surface.outputs:surface"]}});
     ops
 }
+// Keep the WESL inputs and preview colour together when tuning an existing
+// finish. Only create the shader network on first authoring.
+fn ensure_surface(doc,ops,root,name,asset) {
+    let p=query("InspectUsdDocument",#{doc_id:doc,path:root+"/"+name});
+    if !p.prim.exists {return shader(ops,root,name,asset);}
+    if p.prim.type!="Material" || !p.prim.children.contains(root+"/"+name+"/Surface") {
+        throw("Expected a FLIP material with a Surface shader: "+name);
+    }
+    ops
+}
 fn materials_plan(doc) {
     let q=query("InspectUsdDocument",#{doc_id:doc,path:"/FLIP"});
     if !q.prim.exists {throw("Open the FLIP vehicle");}
     let root="/FLIP/PresentationLooks";
-    if query("QueryUsdPrim",#{doc_id:doc,path:root,attrs:[]}).type_name!=() {throw("Presentation materials already exist; inspect before revising");}
-    let ops=[add("/FLIP","PresentationLooks","Scope")];
-    for name in ["Frame","Chassis","DarkHousing","Tread","Spider","Cable","Fastener","Lens"] {
-        ops=shader(ops,root,name,"twin:/shaders/hardware_finish.wesl");
+    let study=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
+    let ops=[];
+    if !q.prim.children.contains(root) {ops.push(add("/FLIP","PresentationLooks","Scope"));}
+    for name in ["Frame","Chassis","Backing","DarkHousing","Tread","Spider","Cable","Fastener","Lens"] {
+        ops=ensure_surface(doc,ops,root,name,"twin:/shaders/hardware_finish.wesl");
         let p=root+"/"+name+"/Surface";
-        ops.push(attr(p,"inputs:base_color","color3f",text_color(datum(name+"Color"))));
-        ops.push(attr(p,"inputs:diffuseColor","color3f",text_color(datum(name+"Color"))));
+        let color=text_color(finish_value(study,name+"Color"));
+        ops.push(attr(p,"inputs:base_color","color3f",color));
+        ops.push(attr(p,"inputs:diffuseColor","color3f",color));
         for item in [["metallic","Metallic"],["roughness","Roughness"],["grain_strength","Grain"],["grain_scale","Scale"],["brush_ratio","Brush"]] {
-            ops.push(attr(p,"inputs:"+item[0],"float",datum(name+item[1]).to_string()));
+            ops.push(attr(p,"inputs:"+item[0],"float",finish_value(study,name+item[1]).to_string()));
         }
     }
-    ops=shader(ops,root,"Cell","twin:/shaders/photovoltaic_finish.wesl");
+    ops=ensure_surface(doc,ops,root,"Cell","twin:/shaders/photovoltaic_finish.wesl");
     let p=root+"/Cell/Surface";
-    for item in [["cell_color","CellColor"],["electrode_color","ElectrodeColor"]] {
-        ops.push(attr(p,"inputs:"+item[0],"color3f",text_color(datum(item[1]))));
+    for item in [["cell_color","CellColor"],["diffuseColor","CellColor"],["electrode_color","ElectrodeColor"]] {
+        ops.push(attr(p,"inputs:"+item[0],"color3f",text_color(finish_value(study,item[1]))));
     }
-    ops.push(attr(p,"inputs:diffuseColor","color3f",text_color(datum("CellColor"))));
     for item in [["roughness","CellRoughness"],["metallic","CellMetallic"],["pitch","ElectrodePitchM"],["width","ElectrodeWidthM"]] {
-        ops.push(attr(p,"inputs:"+item[0],"float",datum(item[1]).to_string()));
-    }
-    #{doc_id:doc,generation:q.generation,ops:ops}
-}
-fn standard_channels_plan(doc) {
-    let q=query("InspectUsdDocument",#{doc_id:doc,path:"/FLIP/PresentationLooks"});
-    if !q.prim.exists {throw("Missing FLIP presentation materials");}
-    let ops=[];
-    for name in ["Frame","Chassis","DarkHousing","Tread","Spider","Cable","Fastener","Lens","Cell"] {
-        ops.push(attr("/FLIP/PresentationLooks/"+name+"/Surface","inputs:diffuseColor","color3f",text_color(datum(name+"Color"))));
+        ops.push(attr(p,"inputs:"+item[0],"float",finish_value(study,item[1]).to_string()));
     }
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
@@ -70,8 +74,10 @@ fn finish(name) {
     if name.starts_with("Spider") {return "Spider";}
     if name.starts_with("CableWeb") || name.starts_with("SpringDetail") {return "Cable";}
     if name.starts_with("HubBolt") || name.contains("HingePin") {return "Fastener";}
-    if name.starts_with("Drive") || name.starts_with("HubCap") || name.starts_with("Camera") || name.contains("Enclosure") || name=="BatteryPackB" {return "DarkHousing";}
-    if name.starts_with("Skin") || name=="TopDeck" || name=="PayloadDeck" || name=="SolarBackplate" {return "Chassis";}
+    if name.starts_with("HubCap") {return "Frame";}
+    if name.starts_with("Drive") || name.starts_with("Camera") || name.contains("Enclosure") || name=="BatteryPackB" {return "DarkHousing";}
+    if name=="SolarBackplate" {return "Backing";}
+    if name.starts_with("Skin") || name=="TopDeck" || name=="PayloadDeck" {return "Chassis";}
     for prefix in ["Baseplate","LowerRail","UpperRail","Post","UpperCross","FloorCross",
                    "BatteryTray","AvionicsTray","PowerControllerTray","PayloadMount","PayloadRail",
                    "LanderMount","SolarFrame","HingeSupport","MovingHinge","SensorBar","SensorFoot",

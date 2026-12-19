@@ -1,6 +1,3 @@
-import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;
-import "../../tools/usd_geometry_inspection.rhai" as usd_geometry_inspection;
-
 // Twin-owned visual contract.  It checks the authored presentation topology
 // and key SI dimensions; it never hard-codes engine internals or mutates USD.
 const TEST_KIND = "graphics";
@@ -229,15 +226,17 @@ fn run_visual_review(batch_index) {
     checks.push(flip_visual_children_check("GV-003-rover-solar", "rover",
         root + "/FLIP/SolarMechanism", [root + "/FLIP/SolarMechanism/CADVisuals",
         root + "/FLIP/SolarMechanism/Photovoltaics", root + "/FLIP/SolarMechanism/Controller"]));
-    let wheel_names = _sysml_list(source, "wheelStations");
-    for name in wheel_names {
-        checks.push(flip_visual_exists_check("GV-003-wheel-" + name, "wheels", "exists", root + "/FLIP/Suspension_" + name + "/Wheel_" + name));
-    }
-    for name in wheel_names {
+    checks.push(#{id:"GV-003-panel-backing", component:"rover", requirement:"fvg001",
+        verification:"Verify_GriffinVisualRequirements", kind:"relationship",
+        path:root+"/FLIP/SolarMechanism/CADVisuals/SolarBackplate",
+        rel:"material:binding", targets:[root+"/FLIP/PresentationLooks/Backing"]});
+    for name in _sysml_list(source, "wheelStations") {
+        let wheel = root + "/FLIP/Suspension_" + name + "/Wheel_" + name;
+        checks.push(flip_visual_exists_check("GV-003-wheel-" + name, "wheels", "exists", wheel + "/CADVisuals"));
         let check = #{ id: "GV-004-wheel-radius-" + name, component: "wheels",
             requirement: "fvg001",
             verification: "Verify_GriffinVisualRequirements",
-            kind: "attribute", path: root + "/FLIP/Suspension_" + name + "/Wheel_" + name,
+            kind: "attribute", path: wheel,
             attr: "radius", expected_attr: griffin_spec::qualified_attribute_name("wheelRadiusM"), tolerance: 0.001 };
         checks.push(check);
     }
@@ -339,4 +338,3 @@ fn run_visual_review(batch_index) {
           + " evaluated=" + report.check_count.to_string());
     #{batch_count: batch_count, ok: report.ok, report: report}
 }
-import "lunco://scripting/tools/sysml_requirement_checks" as sysml_requirement_checks;

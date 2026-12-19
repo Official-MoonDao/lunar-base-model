@@ -55,6 +55,14 @@ fn verify(doc, root) {
     for station in ["FL", "FR", "RL", "RR"] {
         let wheel_path = rover_path + "/Suspension_" + station + "/Wheel_" + station;
         let wheel = prim(doc, wheel_path, false, []);
+        let children = query("QueryUsdPrim", #{doc_id:doc, path:wheel_path, children:true});
+        let render_roots = [];
+        for child in children.children {
+            let part = query("QueryUsdPrim", #{doc_id:doc, path:child, attrs:["purpose"]});
+            if part.active && part.attrs["purpose"] == "render" { render_roots.push(child); }
+        }
+        checks.push(#{name: "single CAD wheel visual " + station,
+            pass: render_roots == [wheel_path + "/CADVisuals"]});
         let hinge = prim(doc, rover_path + "/Wheel_" + station + "_Hinge", false,
             ["physics:body0", "physics:body1"]);
         let motor = prim(doc, rover_path + "/Motor_" + station, false, []);

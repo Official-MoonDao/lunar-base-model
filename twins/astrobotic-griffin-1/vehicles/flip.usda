@@ -133,7 +133,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
                 )
                 {
-                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
                 }
                 over "HubBoltRF0_Chunk0" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
@@ -436,6 +436,16 @@ def Xform "FLIP" (
             {
                 token visibility = "invisible"
             }
+            over "Render" (
+                active = false
+            )
+            {
+            }
+        }
+        over "Guide" (
+            active = false
+        )
+        {
         }
     }
     def "Suspension_FL_Slider"
@@ -507,7 +517,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
                 )
                 {
-                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
                 }
                 over "HubBoltLF0_Chunk0" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
@@ -810,6 +820,16 @@ def Xform "FLIP" (
             {
                 token visibility = "invisible"
             }
+            over "Render" (
+                active = false
+            )
+            {
+            }
+        }
+        over "Guide" (
+            active = false
+        )
+        {
         }
     }
     def "Suspension_FR_Slider"
@@ -881,7 +901,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
                 )
                 {
-                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
                 }
                 over "HubBoltRR0_Chunk0" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
@@ -1198,6 +1218,16 @@ def Xform "FLIP" (
             {
                 token visibility = "invisible"
             }
+            over "Render" (
+                active = false
+            )
+            {
+            }
+        }
+        over "Guide" (
+            active = false
+        )
+        {
         }
     }
     def "Suspension_RL_Slider"
@@ -1269,7 +1299,7 @@ def Xform "FLIP" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
                 )
                 {
-                    custom rel material:binding = </FLIP/PresentationLooks/DarkHousing>
+                    custom rel material:binding = </FLIP/PresentationLooks/Frame>
                 }
                 over "HubBoltLR0_Chunk0" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
@@ -1586,6 +1616,16 @@ def Xform "FLIP" (
             {
                 token visibility = "invisible"
             }
+            over "Render" (
+                active = false
+            )
+            {
+            }
+        }
+        over "Guide" (
+            active = false
+        )
+        {
         }
     }
     def "Suspension_RR_Slider"
@@ -2743,6 +2783,11 @@ def Xform "FLIP" (
         {
             token visibility = "invisible"
         }
+        over "Pedestal" (
+            active = false
+        )
+        {
+        }
     }
     def Xform "SolarMechanism" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
@@ -2982,7 +3027,7 @@ def Xform "FLIP" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
             )
             {
-                custom rel material:binding = </FLIP/PresentationLooks/Chassis>
+                custom rel material:binding = </FLIP/PresentationLooks/Backing>
                 def Xform "GeometryDetail"
                 {
                     def Cube "SolarFrameLCap" (
@@ -4277,8 +4322,8 @@ def Xform "FLIP" (
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.550000011920929, 0.5899999737739563, 0.6399999856948853)
-                custom float inputs:metallic = 0.8199999928474426
-                custom float inputs:roughness = 0.30000001192092896
+                custom float inputs:metallic = 0.5799999833106995
+                custom float inputs:roughness = 0.36000001430511475
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
                 custom float inputs:brush_ratio = 8.0
@@ -4294,13 +4339,13 @@ def Xform "FLIP" (
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
-                custom color3f inputs:base_color = (0.6700000166893005, 0.699999988079071, 0.7300000190734863)
-                custom float inputs:metallic = 0.15000000596046448
-                custom float inputs:roughness = 0.46000000834465027
-                custom float inputs:grain_strength = 0.02199999988079071
+                custom color3f inputs:base_color = (0.6200000047683716, 0.6100000143051147, 0.5899999737739563)
+                custom float inputs:metallic = 0.4300000071525574
+                custom float inputs:roughness = 0.3700000047683716
+                custom float inputs:grain_strength = 0.03999999910593033
                 custom float inputs:grain_scale = 120.0
-                custom float inputs:brush_ratio = 3.0
-                custom color3f inputs:diffuseColor = (0.6700000166893005, 0.699999988079071, 0.7300000190734863)
+                custom float inputs:brush_ratio = 9.0
+                custom color3f inputs:diffuseColor = (0.6200000047683716, 0.6100000143051147, 0.5899999737739563)
             }
         }
         def Material "DarkHousing"
@@ -4330,13 +4375,13 @@ def Xform "FLIP" (
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
-                custom color3f inputs:base_color = (0.11999999731779099, 0.09000000357627869, 0.03500000014901161)
-                custom float inputs:metallic = 0.0
-                custom float inputs:roughness = 0.5799999833106995
-                custom float inputs:grain_strength = 0.06499999761581421
+                custom color3f inputs:base_color = (0.3499999940395355, 0.17000000178813934, 0.04600000008940697)
+                custom float inputs:metallic = 0.11999999731779099
+                custom float inputs:roughness = 0.5199999809265137
+                custom float inputs:grain_strength = 0.0949999988079071
                 custom float inputs:grain_scale = 90.0
                 custom float inputs:brush_ratio = 2.0
-                custom color3f inputs:diffuseColor = (0.11999999731779099, 0.09000000357627869, 0.03500000014901161)
+                custom color3f inputs:diffuseColor = (0.3499999940395355, 0.17000000178813934, 0.04600000008940697)
             }
         }
         def Material "Spider"
@@ -4348,13 +4393,13 @@ def Xform "FLIP" (
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
-                custom color3f inputs:base_color = (0.47999998927116394, 0.5299999713897705, 0.5899999737739563)
-                custom float inputs:metallic = 0.8799999952316284
-                custom float inputs:roughness = 0.27000001072883606
+                custom color3f inputs:base_color = (0.7099999785423279, 0.7400000095367432, 0.7699999809265137)
+                custom float inputs:metallic = 0.4399999976158142
+                custom float inputs:roughness = 0.3400000035762787
                 custom float inputs:grain_strength = 0.02500000037252903
                 custom float inputs:grain_scale = 190.0
                 custom float inputs:brush_ratio = 10.0
-                custom color3f inputs:diffuseColor = (0.47999998927116394, 0.5299999713897705, 0.5899999737739563)
+                custom color3f inputs:diffuseColor = (0.7099999785423279, 0.7400000095367432, 0.7699999809265137)
             }
         }
         def Material "Cable"
@@ -4366,13 +4411,13 @@ def Xform "FLIP" (
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
-                custom color3f inputs:base_color = (0.20999999344348907, 0.23999999463558197, 0.28999999165534973)
-                custom float inputs:metallic = 0.8500000238418579
-                custom float inputs:roughness = 0.3799999952316284
+                custom color3f inputs:base_color = (0.4399999976158142, 0.47999998927116394, 0.5400000214576721)
+                custom float inputs:metallic = 0.5099999904632568
+                custom float inputs:roughness = 0.44999998807907104
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 180.0
                 custom float inputs:brush_ratio = 3.0
-                custom color3f inputs:diffuseColor = (0.20999999344348907, 0.23999999463558197, 0.28999999165534973)
+                custom color3f inputs:diffuseColor = (0.4399999976158142, 0.47999998927116394, 0.5400000214576721)
             }
         }
         def Material "Fastener"
@@ -4385,8 +4430,8 @@ def Xform "FLIP" (
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom token outputs:surface = ""
                 custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
-                custom float inputs:metallic = 0.9200000166893005
-                custom float inputs:roughness = 0.2199999988079071
+                custom float inputs:metallic = 0.6800000071525574
+                custom float inputs:roughness = 0.28999999165534973
                 custom float inputs:grain_strength = 0.017999999225139618
                 custom float inputs:grain_scale = 220.0
                 custom float inputs:brush_ratio = 10.0
@@ -4420,13 +4465,31 @@ def Xform "FLIP" (
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/photovoltaic_finish.wesl@
                 custom token outputs:surface = ""
-                custom color3f inputs:cell_color = (0.017999999225139618, 0.03500000014901161, 0.07500000298023224)
+                custom color3f inputs:cell_color = (0.024000000208616257, 0.05299999937415123, 0.13199999928474426)
                 custom color3f inputs:electrode_color = (0.3199999928474426, 0.36000001430511475, 0.41999998688697815)
-                custom float inputs:roughness = 0.23999999463558197
-                custom float inputs:metallic = 0.2800000011920929
+                custom float inputs:roughness = 0.28999999165534973
+                custom float inputs:metallic = 0.14000000059604645
                 custom float inputs:pitch = 0.006000000052154064
                 custom float inputs:width = 0.00011999999696854502
-                custom color3f inputs:diffuseColor = (0.017999999225139618, 0.03500000014901161, 0.07500000298023224)
+                custom color3f inputs:diffuseColor = (0.024000000208616257, 0.05299999937415123, 0.13199999928474426)
+            }
+        }
+        def Material "Backing"
+        {
+            token outputs:surface
+            token outputs:surface.connect = </FLIP/PresentationLooks/Backing/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
+                custom token outputs:surface = ""
+                custom color3f inputs:base_color = (0.7300000190734863, 0.7599999904632568, 0.800000011920929)
+                custom color3f inputs:diffuseColor = (0.7300000190734863, 0.7599999904632568, 0.800000011920929)
+                custom float inputs:metallic = 0.03999999910593033
+                custom float inputs:roughness = 0.6200000047683716
+                custom float inputs:grain_strength = 0.012000000104308128
+                custom float inputs:grain_scale = 140.0
+                custom float inputs:brush_ratio = 1.0
             }
         }
     }
@@ -4518,5 +4581,30 @@ def Xform "FLIP" (
         )
         {
         }
+    }
+    over "Cradle_FL" (
+        active = false
+    )
+    {
+    }
+    over "Cradle_FR" (
+        active = false
+    )
+    {
+    }
+    over "Cradle_RL" (
+        active = false
+    )
+    {
+    }
+    over "Cradle_RR" (
+        active = false
+    )
+    {
+    }
+    over "AftServicePack" (
+        active = false
+    )
+    {
     }
 }
