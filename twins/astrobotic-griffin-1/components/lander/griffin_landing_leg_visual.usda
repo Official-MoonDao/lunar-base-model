@@ -299,9 +299,9 @@ def Xform "LandingLeg" (
             {
                 uniform token info:id = "UsdPreviewSurface"
                 token outputs:surface = ""
-                color3f inputs:diffuseColor = (0.550000011920929, 0.5799999833106995, 0.6200000047683716)
-                float inputs:metallic = 0.8199999928474426
-                float inputs:roughness = 0.33000001311302185
+                color3f inputs:diffuseColor = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
+                float inputs:metallic = 0.5600000023841858
+                float inputs:roughness = 0.38999998569488525
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
@@ -319,8 +319,8 @@ def Xform "LandingLeg" (
                 uniform token info:id = "UsdPreviewSurface"
                 custom token outputs:surface = ""
                 custom color3f inputs:diffuseColor = (0.5799999833106995, 0.6299999952316284, 0.6800000071525574)
-                custom float inputs:metallic = 0.9200000166893005
-                custom float inputs:roughness = 0.20000000298023224
+                custom float inputs:metallic = 0.7599999904632568
+                custom float inputs:roughness = 0.25999999046325684
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.5799999833106995, 0.6299999952316284, 0.6800000071525574)
@@ -337,12 +337,12 @@ def Xform "LandingLeg" (
             {
                 uniform token info:id = "UsdPreviewSurface"
                 custom token outputs:surface = ""
-                custom color3f inputs:diffuseColor = (0.3199999928474426, 0.36000001430511475, 0.3799999952316284)
-                custom float inputs:metallic = 0.699999988079071
-                custom float inputs:roughness = 0.47999998927116394
+                custom color3f inputs:diffuseColor = (0.38999998569488525, 0.41999998688697815, 0.44999998807907104)
+                custom float inputs:metallic = 0.4399999976158142
+                custom float inputs:roughness = 0.550000011920929
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
-                custom color3f inputs:base_color = (0.3199999928474426, 0.36000001430511475, 0.3799999952316284)
+                custom color3f inputs:base_color = (0.38999998569488525, 0.41999998688697815, 0.44999998807907104)
                 custom float inputs:grain_strength = 0.03500000014901161
                 custom float inputs:grain_scale = 160.0
                 custom float inputs:brush_ratio = 8.0
@@ -357,8 +357,8 @@ def Xform "LandingLeg" (
                 uniform token info:id = "UsdPreviewSurface"
                 custom token outputs:surface = ""
                 custom color3f inputs:diffuseColor = (0.25, 0.28999999165534973, 0.33000001311302185)
-                custom float inputs:metallic = 0.800000011920929
-                custom float inputs:roughness = 0.3400000035762787
+                custom float inputs:metallic = 0.6200000047683716
+                custom float inputs:roughness = 0.4000000059604645
                 uniform token info:implementationSource = "sourceAsset"
                 custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                 custom color3f inputs:base_color = (0.25, 0.28999999165534973, 0.33000001311302185)
@@ -401,7 +401,7 @@ def Xform "LandingLeg" (
         uniform bool doubleSided = false
         uniform token purpose = "render"
         custom bool physics:collisionEnabled = false
-        color3f[] primvars:displayColor = [(0.3199999928474426, 0.36000001430511475, 0.3799999952316284)]
+        color3f[] primvars:displayColor = [(0.38999998569488525, 0.41999998688697815, 0.44999998807907104)]
         custom rel material:binding = </LandingLeg/Looks/PadMetal>
         custom string documentation = "\"Photo-inspired domed pad cover; estimated profile, render-only. Original source-owned pad collider and dynamics remain authoritative.\""
         custom double3 xformOp:translate = (0.0, -1.32, 0.0)

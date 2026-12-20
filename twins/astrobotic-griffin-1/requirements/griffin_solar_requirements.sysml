@@ -43,9 +43,9 @@ package GriffinSolarRequirements {
          * overlap is a visual seating tolerance, not a structural engagement spec.
          * Current cell geometry and silhouette use the June 2026 source below;
          * these retained attachment stocks are still packaging estimates. */
-        attribute cellDisplayColor : Real[3] = (.009, .012, .018);
-        attribute cellMetallic : Real = .25;
-        attribute cellRoughness : Real = .20;
+        attribute cellDisplayColor : Real[3] = (.012, .024, .052);
+        attribute cellMetallic : Real = .18;
+        attribute cellRoughness : Real = .26;
         attribute frameThicknessM : Real = 0.03;
         attribute frameDepthM : Real = cellDepthM + 2.0 * frameThicknessM;
         /* Ground photos show lower openings, silver perimeter and dark rounded
@@ -63,12 +63,12 @@ package GriffinSolarRequirements {
         attribute cellGapM : Real = 0.005;
         attribute cellCornerClipM : Real = 0.007;
         attribute installationDatumHeightM : Real = 0.705;
-        attribute substrateDisplayColor : Real[3] = (.34, .075, .022);
-        attribute substrateMetallic : Real = .55;
-        attribute substrateRoughness : Real = .32;
+        attribute substrateDisplayColor : Real[3] = (.40, .18, .068);
+        attribute substrateMetallic : Real = .38;
+        attribute substrateRoughness : Real = .41;
         attribute frameDisplayColor : Real[3] = (.62, .66, .71);
-        attribute frameMetallic : Real = .80;
-        attribute frameRoughness : Real = .28;
+        attribute frameMetallic : Real = .52;
+        attribute frameRoughness : Real = .36;
         attribute cellWidthM : Real = frameWidthM - 2.0 * frameThicknessM;
         attribute cellThicknessM : Real = 0.002;
         attribute cellDepthM : Real = cellWidthM * gridRowCount / gridColumnCount / cellPitchAspectRatio;

@@ -160,9 +160,9 @@ package GriffinVisualConfigurationRequirements {
         /* Photo-inspired silver-gray blankets.
          * Display-only values are owned once by GriffinPresentationStudy. */
         attribute busFoilValleyColor : Real[3] = (.24, .27, .30);
-        attribute busFoilCrinkleDensity : Real = 12.0;
-        attribute busFoilFacetContrast : Real = .16;
-        attribute busFoilSheen : Real = .62;
+        attribute busFoilCrinkleDensity : Real = 8.0;
+        attribute busFoilFacetContrast : Real = .25;
+        attribute busFoilSheen : Real = .42;
         attribute busFoilAxialPatternScale : Real = 1.4;
         attribute bodyGroundClearanceM : Real = 0.20;
         attribute lowerSkirtDimensions : Dimensions = (4.30, 0.24, 4.30);
@@ -237,9 +237,9 @@ package GriffinVisualConfigurationRequirements {
          * estimates, not flight optics. */
         attribute tankFoilBrightColor : Real[3] = (.76, .79, .82);
         attribute tankFoilValleyColor : Real[3] = (.24, .27, .30);
-        attribute tankFoilCrinkleDensity : Real = 12.0;
-        attribute tankFoilFacetContrast : Real = .62;
-        attribute tankFoilSheen : Real = .8;
+        attribute tankFoilCrinkleDensity : Real = 9.0;
+        attribute tankFoilFacetContrast : Real = .18;
+        attribute tankFoilSheen : Real = .48;
         attribute tankFoilAxialPatternScale : Real = .8;
 
         /* Normalized (X, -Z) clipped-square octagon profile. CartesianVectorValue

@@ -196,16 +196,23 @@ fn run_visual_review(batch_index) {
             requirement: "gv002", verification: "Verify_GriffinVisualRequirements",
             kind: "relationship", path: root + "/Griffin1/" + name + "/MliTank",
             rel: "material:binding", targets: [root + "/Griffin1/" + name + "/MliTank/Looks/TankInsulation"]});
-        for field in [#{input:"crinkle",source:"tankFoilCrinkleDensity"},
-                      #{input:"facet_depth",source:"tankFoilFacetContrast"},
-                      #{input:"sheen",source:"tankFoilSheen"},
-                      #{input:"v_scale",source:"tankFoilAxialPatternScale"}] {
-            checks.push(#{id:"GV-002-"+name+"-foil-"+field.input,component:"propellant_tanks",
+        for field in griffin_spec::tank_foil_shader_inputs() {
+            let check=#{id:"GV-002-"+name+"-foil-"+field.input,component:"propellant_tanks",
                 requirement:"gv002",verification:"Verify_GriffinVisualRequirements",
                 kind:"attribute",path:root+"/Griffin1/"+name+"/MliTank/Looks/TankInsulation/Surface",
                 attr:"inputs:"+field.input,
                 expected_attr:"GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+field.source,
-                tolerance:0.000001});
+                tolerance:0.000001};
+            if field.color {
+                for channel in 0..3 {
+                    let rgb=check;
+                    rgb.kind="attribute_component";
+                    rgb.id+="-"+channel;
+                    rgb.index=channel;
+                    rgb.expected_index=channel;
+                    checks.push(rgb);
+                }
+            } else {checks.push(check);}
         }
     }
     let solar_names = _sysml_list(source, "solarArrayInstances");

@@ -313,8 +313,8 @@ def Xform "PropellantTank" (
                     uniform token info:id = "UsdPreviewSurface"
                     custom token outputs:surface = ""
                     custom color3f inputs:diffuseColor = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
-                    custom float inputs:metallic = 0.8199999928474426
-                    custom float inputs:roughness = 0.33000001311302185
+                    custom float inputs:metallic = 0.5600000023841858
+                    custom float inputs:roughness = 0.38999998569488525
                     uniform token info:implementationSource = "sourceAsset"
                     custom asset info:wesl:sourceAsset = @twin:/shaders/hardware_finish.wesl@
                     custom color3f inputs:base_color = (0.6299999952316284, 0.6700000166893005, 0.7200000286102295)
@@ -353,9 +353,9 @@ def Xform "PropellantTank" (
                     custom token outputs:surface = ""
                     custom color3f inputs:foil_color = (0.7599999904632568, 0.7900000214576721, 0.8199999928474426)
                     custom color3f inputs:shade_color = (0.23999999463558197, 0.27000001072883606, 0.30000001192092896)
-                    custom float inputs:crinkle = 12.0
-                    custom float inputs:facet_depth = 0.6200000047683716
-                    custom float inputs:sheen = 0.800000011920929
+                    custom float inputs:crinkle = 9.0
+                    custom float inputs:facet_depth = 0.18000000715255737
+                    custom float inputs:sheen = 0.47999998927116394
                     custom float inputs:v_scale = 0.800000011920929
                     custom float inputs:micro_scale = 240.0
                     custom float inputs:micro_strength = 0.04500000178813934

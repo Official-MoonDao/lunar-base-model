@@ -1,4 +1,5 @@
 import "griffin_tank_finish" as finish;
+import "griffin_spec" as griffin_spec;
 import "griffin_insulation_detail" as insulation;
 import "griffin_geometry" as geometry;
 import "lunco://scripting/tools/assembly_builder" as builder;
@@ -79,7 +80,7 @@ fn skirt_style_plan(doc) {
         let shader = root+"/Looks/"+style[0]+"/Surface";
         ops.push(finish::attr(shader,"info:implementationSource","token","\"sourceAsset\""));
         ops.push(finish::attr(shader,"info:wesl:sourceAsset","asset","@twin:/shaders/thermal_blanket.wesl@"));
-        ops += finish::insulation_ops(shader);
+        ops += finish::insulation_ops(shader,griffin_spec::bus_foil_shader_inputs());
         ops.push(finish::attr(shader,"inputs:foil_color","color3f",finish::color_text(setting(style[1]))));
     }
     let plate = root+"/EngineAdapterPlate";

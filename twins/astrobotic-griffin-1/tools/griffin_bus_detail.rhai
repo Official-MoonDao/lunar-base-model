@@ -1,4 +1,5 @@
 import "griffin_tank_finish" as finish;
+import "griffin_spec" as griffin_spec;
 import "lunco://scripting/tools/assembly_builder" as builder;
 // Lightweight, render-only service harness and connector reconstruction.
 // Routes follow existing structural stations; exact flight routing is unpublished.
@@ -90,7 +91,7 @@ fn bay_material_plan(doc) {
     if !q.prim.exists {throw("Open the canonical engine-skirt component");}
     // Retain the shared material reference, with explicit instance parameters
     // and local output connection for the nested engine-bay installation.
-    let ops=finish::insulation_ops(material+"/Surface");
+    let ops=finish::insulation_ops(material+"/Surface",griffin_spec::bus_foil_shader_inputs());
     ops.push(#{SetConnection:#{edit_target:"@root@",path:material,name:"outputs:surface",type_name:"token",sources:[material+"/Surface.outputs:surface"]}});
     #{ok:true,doc_id:doc,generation:q.generation,ops:ops}
 }

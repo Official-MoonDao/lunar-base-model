@@ -1,4 +1,7 @@
 // Presentation-only, dry typed plans. CAD supplier meshes remain untouched.
+import "griffin_tank_finish" as griffin_tank_finish;
+import "griffin_spec" as griffin_spec;
+
 fn add(parent,name,kind) {
     #{AddPrim:#{edit_target:"@root@",parent_path:parent,name:name,type_name:kind,reference:(),reference_prim_path:()}}
 }
@@ -119,8 +122,7 @@ fn check(doc,group) {
     #{ok:true,group:group,checks:surfaces.len(),scope:"Visual material bindings only; CAD geometry and physical properties unchanged"}
 }
 
-fn hardware_ops(shader,prefix) {
-    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
+fn hardware_ops(m,shader,prefix) {
     let owner="GriffinPresentationStudy::HardwareFinish::"+prefix;
     let color=m.value(owner+"Color");
     let metallic=m.value(owner+"Metallic");
@@ -133,7 +135,7 @@ fn hardware_ops(shader,prefix) {
         attr(shader,"inputs:metallic","float",metallic.to_string()),
         attr(shader,"inputs:roughness","float",roughness.to_string())];
     for item in [["grain_strength","FrameGrain"],["grain_scale","FrameScale"],["brush_ratio","FrameBrush"]] {
-        ops.push(attr(shader,"inputs:"+item[0],"float",datum(item[1]).to_string()));
+        ops.push(attr(shader,"inputs:"+item[0],"float",finish_value(m,item[1]).to_string()));
     }
     ops
 }
@@ -159,11 +161,15 @@ fn griffin_plan(doc,component) {
     let ops=[];
     if foil!="" {
         if query("QueryUsdPrim",#{doc_id:doc,path:foil,attrs:[]}).type_name!="Shader" {throw("Missing foil owner: "+foil);}
-        ops=griffin_tank_finish::insulation_ops(foil);
+        let inputs=if component=="tank" {griffin_spec::tank_foil_shader_inputs()}
+                   else {griffin_spec::bus_foil_shader_inputs()};
+        ops=griffin_tank_finish::insulation_ops(foil,inputs);
     }
+    if metals.is_empty() {return #{doc_id:doc,generation:q.generation,ops:ops};}
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     for item in metals {
         if query("QueryUsdPrim",#{doc_id:doc,path:item[0],attrs:[]}).type_name!="Shader" {throw("Missing hardware finish: "+item[0]);}
-        for op in hardware_ops(item[0],item[1]) {ops.push(op);}
+        for op in hardware_ops(m,item[0],item[1]) {ops.push(op);}
     }
     #{doc_id:doc,generation:q.generation,ops:ops}
 }
@@ -182,11 +188,12 @@ fn bus_hardware_plan(doc) {
     let root="/GriffinBus/Looks";
     let q=query("InspectUsdDocument",#{doc_id:doc,path:root});
     if !q.prim.exists {throw("Open the canonical Griffin bus component");}
+    let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let ops=[];
     for item in [["FrameMetal","aluminum"],["TankCollars","aluminum"],["TankFrame","retention"]] {
         let shader=root+"/"+item[0]+"/Surface";
         if query("QueryUsdPrim",#{doc_id:doc,path:shader,attrs:[]}).type_name!="Shader" {throw("Missing bus finish: "+shader);}
-        for op in hardware_ops(shader,item[1]) {ops.push(op);}
+        for op in hardware_ops(m,shader,item[1]) {ops.push(op);}
     }
     #{doc_id:doc,generation:q.generation,ops:ops}
 }

@@ -16,6 +16,15 @@ fn bus_foil_shader_inputs() {
      #{input:"v_scale",source:"busFoilAxialPatternScale",color:false,normalized:false}]
 }
 
+fn tank_foil_shader_inputs() {
+    [#{input:"foil_color",source:"tankFoilBrightColor",color:true},
+     #{input:"shade_color",source:"tankFoilValleyColor",color:true},
+     #{input:"crinkle",source:"tankFoilCrinkleDensity",color:false},
+     #{input:"facet_depth",source:"tankFoilFacetContrast",color:false},
+     #{input:"sheen",source:"tankFoilSheen",color:false},
+     #{input:"v_scale",source:"tankFoilAxialPatternScale",color:false}]
+}
+
 fn rcs_port_mapping() {
     [
         #{model_name: "RcsPitchPosModel", valve_port: "pitch_pos_a_valve", thrust_port: "pitch_pos_a_thrust_n"},

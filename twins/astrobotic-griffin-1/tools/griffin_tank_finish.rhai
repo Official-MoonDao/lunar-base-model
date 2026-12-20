@@ -1,6 +1,8 @@
 // Shared finish-authoring helpers: typed edit ops, presentation-study values
 // and standard materials. Presentation study only: no measured optical or
 // thermal flight properties.
+import "lunco://scripting/tools/sysml_requirements" as sysml_requirements;
+
 fn add(parent,name,kind) {
     #{AddPrim:#{edit_target:"@root@",parent_path:parent,name:name,type_name:kind,reference:(),reference_prim_path:()}}
 }
@@ -10,15 +12,14 @@ fn attr(path,name,kind,value) {
 fn binding(path,material) {
     #{SetRelationship:#{edit_target:"@root@",path:path,name:"material:binding",targets:[material]}}
 }
+fn foil_value(model,name) {
+    let value=model.value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+name);
+    if value==(){throw("Missing source-owned insulation appearance: "+name);}
+    value
+}
 fn study(name) {
-    let configuration=#{insulationColor:"bodySkinDisplayColor",insulationShade:"busFoilValleyColor",
-        insulationCrinkle:"busFoilCrinkleDensity",insulationFoldDepth:"busFoilFacetContrast",
-        insulationSheen:"busFoilSheen",insulationVerticalScale:"busFoilAxialPatternScale"};
-    if configuration[name]!=() {
-        let model=sysml_requirements::model();
-        let result=model.value("GriffinVisualConfigurationRequirements::GriffinVisualConfiguration::"+configuration[name]);
-        if result==(){throw("Missing source-owned insulation appearance: "+name);}
-        return result;
+    if name=="insulationColor" {
+        return foil_value(sysml_requirements::model(),"bodySkinDisplayColor");
     }
     let m=sysml_model("twin:/requirements/griffin_presentation_study.sysml");
     let value=m.value("GriffinPresentationStudy::HardwareFinish::"+name);
@@ -29,12 +30,14 @@ fn color_text(value) {"("+value[0]+", "+value[1]+", "+value[2]+")"}
 fn study_material(ops,root,name,prefix) {
     material(ops,root,name,color_text(study(prefix+"Color")),study(prefix+"Metallic").to_string(),study(prefix+"Roughness").to_string())
 }
-fn insulation_ops(shader) {
-    let ops=[attr(shader,"inputs:foil_color","color3f",color_text(study("insulationColor"))),
-             attr(shader,"inputs:shade_color","color3f",color_text(study("insulationShade")))];
-    for item in [["crinkle","insulationCrinkle"],["facet_depth","insulationFoldDepth"],
-                 ["sheen","insulationSheen"],["v_scale","insulationVerticalScale"]] {
-        ops.push(attr(shader,"inputs:"+item[0],"float",study(item[1]).to_string()));
+fn insulation_ops(shader,inputs) {
+    let model=sysml_requirements::model();
+    let ops=[];
+    for field in inputs {
+        let v=foil_value(model,field.source);
+        let name="inputs:"+field.input;
+        ops.push(if field.color {attr(shader,name,"color3f",color_text(v))}
+                 else {attr(shader,name,"float",v.to_string())});
     }
     ops
 }
